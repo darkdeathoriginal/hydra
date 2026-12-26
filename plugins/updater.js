@@ -1,6 +1,6 @@
 const { ApplicationCommandOptionType } = require("discord.js");
 const { Module } = require("..");
-const simpleGit = require("simple-git");
+const { simpleGit } = require("simple-git");
 const git = simpleGit();
 
 Module(
@@ -30,8 +30,8 @@ Module(
       msg = "*Bot up to date!*";
       return await m.reply(msg);
     } else if (subcommand == "start") {
-      await require("simple-git")().reset("hard", ["HEAD"]);
-      await require("simple-git")().pull();
+      await simpleGit().reset("hard", ["HEAD"]);
+      await simpleGit().pull();
       await m.reply(
         "Successfully updated. Please manually update npm modules if applicable!"
       );
